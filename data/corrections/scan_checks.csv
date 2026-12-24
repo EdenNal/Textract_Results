@@ -1,0 +1,31 @@
+row,year,week,disease,scan_value,reason,human_agrees
+4,1956,4,Meningitis,3,Textract read the Mumps total on the Meningitis row,yes
+9,1956,9,Measles,1882,"Hard to read. Provinces sum to 1882, and the cumulative total rose by 1882 (13,721 to 15,603)",read as 1862; settled as 1882 from the sums
+27,1956,27,Chickenpox,255,Values shifted to the wrong disease rows,yes
+27,1956,27,Measles,489,Values shifted to the wrong disease rows,yes
+27,1956,27,Meningitis,1,Values shifted to the wrong disease rows,yes
+27,1956,27,Mumps,186,Values shifted to the wrong disease rows,yes
+28,1956,28,Chickenpox,252,Values shifted to the wrong disease rows,yes
+28,1956,28,Measles,470,Values shifted to the wrong disease rows,yes
+28,1956,28,Meningitis,4,Values shifted to the wrong disease rows,yes
+28,1956,28,Mumps,198,Values shifted to the wrong disease rows,yes
+32,1956,32,Chickenpox,133,Scan cut off at the left; row labels unreadable,yes
+32,1956,32,Measles,423,Scan cut off at the left; row labels unreadable,yes
+32,1956,32,Meningitis,2,Scan cut off at the left; row labels unreadable,yes
+32,1956,32,Mumps,134,Scan cut off at the left; row labels unreadable,yes
+35,1956,35,Measles,152,Printed 125 struck out; 152 handwritten beside it. Provinces sum to 152 and the next table gives 152,yes
+35,1956,35,Meningitis,4,"Printed 31 struck out, no replacement written. Provinces sum to 4 and the next table gives 4","read as 31, struck out; settled as 4 from the sums"
+60,1957,8,Mumps,831,Table printed in French; row not found,yes
+77,1957,25,Meningitis,5,Textract returned no usable value,yes
+92,1957,40,Chickenpox,129,Values shifted to the wrong disease rows,yes
+92,1957,40,Measles,231,Values shifted to the wrong disease rows,yes
+92,1957,40,Meningitis,11,Values shifted to the wrong disease rows,yes
+92,1957,40,Mumps,96,Values shifted to the wrong disease rows,yes
+122,1958,18,Chickenpox,780,Merged and shifted rows,yes
+122,1958,18,Meningitis,6,Merged and shifted rows,yes
+122,1958,18,Mumps,326,Merged and shifted rows,yes
+138,1958,34,Measles,144,Textract returned no usable value,yes
+150,1958,46,Chickenpox,358,Values shifted to the wrong disease rows,yes
+150,1958,46,Measles,873,Values shifted to the wrong disease rows,yes
+150,1958,46,Meningitis,1,Values shifted to the wrong disease rows,yes
+150,1958,46,Mumps,204,Values shifted to the wrong disease rows,yes

@@ -1,0 +1,172 @@
+row,year,week,disease,textract,reason
+4,1956,4,Meningitis,1007,row number
+9,1956,9,Chickenpox,1224,row sum
+9,1956,9,Measles,1852,row sum
+11,1956,11,Measles,1323,row sum
+20,1956,20,Measles,1458,row sum
+26,1956,26,Chickenpox,377,table
+26,1956,26,Measles,698,table
+26,1956,26,Meningitis,4,table
+26,1956,26,Mumps,295,table
+27,1956,27,Chickenpox,1,table
+27,1956,27,Measles,1,table
+27,1956,27,Meningitis,186,table
+27,1956,27,Mumps,5,table
+28,1956,28,Chickenpox,1,table
+28,1956,28,Measles,4,table
+28,1956,28,Meningitis,198,table
+28,1956,28,Mumps,2,table
+29,1956,29,Chickenpox,301,table
+29,1956,29,Measles,552,table
+29,1956,29,Meningitis,1,table
+29,1956,29,Mumps,138,table
+31,1956,31,Chickenpox,188,table
+31,1956,31,Measles,247,table
+31,1956,31,Meningitis,7,table
+31,1956,31,Mumps,128,table
+32,1956,32,Chickenpox,,table; missing
+32,1956,32,Measles,,table; missing
+32,1956,32,Meningitis,,table; missing
+32,1956,32,Mumps,,table; missing
+33,1956,33,Chickenpox,94,table
+33,1956,33,Measles,204,table
+33,1956,33,Meningitis,5,table
+33,1956,33,Mumps,100,table
+34,1956,34,Chickenpox,235,row sum
+35,1956,35,Meningitis,31,row sum
+39,1956,39,Chickenpox,122,table
+39,1956,39,Measles,343,table
+39,1956,39,Meningitis,4,table
+39,1956,39,Mumps,165,table
+41,1956,41,Measles,343,row sum
+52,1956,52,Chickenpox,609,row sum
+56,1957,4,Measles,1765,row sum
+57,1957,5,Chickenpox,871,table
+57,1957,5,Measles,1872,table
+57,1957,5,Meningitis,5,table
+57,1957,5,Mumps,903,table
+59,1957,7,Chickenpox,1104,table
+59,1957,7,Measles,1799,table
+59,1957,7,Meningitis,8,table; row sum
+59,1957,7,Mumps,789,table; row sum
+60,1957,8,Chickenpox,1121,table; row sum
+60,1957,8,Measles,1625,table
+60,1957,8,Meningitis,2,table
+60,1957,8,Mumps,,table; missing
+61,1957,9,Chickenpox,1319,table
+61,1957,9,Measles,1730,table
+61,1957,9,Meningitis,10,table
+61,1957,9,Mumps,768,table
+62,1957,10,Meningitis,8,row sum
+68,1957,16,Meningitis,5,row sum
+69,1957,17,Measles,1655,row sum
+71,1957,19,Chickenpox,990,row sum
+71,1957,19,Measles,840,row sum
+73,1957,21,Chickenpox,772,table
+73,1957,21,Measles,873,table
+73,1957,21,Meningitis,9,table
+73,1957,21,Mumps,568,table
+74,1957,22,Chickenpox,762,table
+74,1957,22,Measles,900,table
+74,1957,22,Meningitis,8,table
+74,1957,22,Mumps,503,table
+76,1957,24,Chickenpox,731,table
+76,1957,24,Measles,1115,table
+76,1957,24,Meningitis,6,table
+76,1957,24,Mumps,503,table
+77,1957,25,Meningitis,,missing
+78,1957,26,Chickenpox,439,table
+78,1957,26,Measles,598,table
+78,1957,26,Meningitis,8,table
+78,1957,26,Mumps,255,table
+79,1957,27,Meningitis,3,row sum
+79,1957,27,Mumps,206,row sum
+82,1957,30,Meningitis,2,row sum
+85,1957,33,Mumps,72,row sum
+86,1957,34,Chickenpox,68,row sum
+87,1957,35,Chickenpox,109,row sum
+90,1957,38,Meningitis,8,row sum
+91,1957,39,Chickenpox,115,table
+91,1957,39,Measles,185,table
+91,1957,39,Meningitis,9,table
+91,1957,39,Mumps,123,table
+92,1957,40,Chickenpox,1,table
+92,1957,40,Measles,11,table
+92,1957,40,Meningitis,96,table
+92,1957,40,Mumps,8,table
+93,1957,41,Chickenpox,159,table
+93,1957,41,Measles,151,table
+93,1957,41,Meningitis,7,table
+93,1957,41,Mumps,65,table
+108,1958,4,Chickenpox,810,table
+108,1958,4,Measles,391,table
+108,1958,4,Meningitis,16,table
+108,1958,4,Mumps,335,table
+109,1958,5,Chickenpox,741,row sum
+110,1958,6,Mumps,419,row sum
+112,1958,8,Chickenpox,822,table
+112,1958,8,Measles,677,table
+112,1958,8,Meningitis,6,table
+112,1958,8,Mumps,344,table
+116,1958,12,Chickenpox,845,table
+116,1958,12,Measles,753,table
+116,1958,12,Meningitis,2,table
+116,1958,12,Mumps,496,table; row sum
+118,1958,14,Mumps,272,row sum
+120,1958,16,Chickenpox,873,table
+120,1958,16,Measles,935,table
+120,1958,16,Meningitis,8,table
+120,1958,16,Mumps,395,table
+121,1958,17,Chickenpox,768,table
+121,1958,17,Measles,1068,table
+121,1958,17,Meningitis,4,table
+121,1958,17,Mumps,364,table
+122,1958,18,Chickenpox,1,table
+122,1958,18,Measles,819,table
+122,1958,18,Meningitis,,table; missing
+122,1958,18,Mumps,1,table
+123,1958,19,Chickenpox,642,table
+123,1958,19,Measles,1026,table
+123,1958,19,Meningitis,7,table
+123,1958,19,Mumps,374,table
+138,1958,34,Chickenpox,553,row sum
+138,1958,34,Measles,,missing
+143,1958,39,Chickenpox,137,table
+143,1958,39,Measles,294,table
+143,1958,39,Meningitis,3,table
+143,1958,39,Mumps,97,table
+144,1958,40,Measles,281,row sum
+146,1958,42,Chickenpox,168,row sum
+147,1958,43,Chickenpox,341,table
+147,1958,43,Measles,496,table
+147,1958,43,Meningitis,3,table; row number
+147,1958,43,Mumps,178,table; row number
+148,1958,44,Meningitis,6,row sum
+149,1958,45,Chickenpox,312,table; row sum
+149,1958,45,Measles,661,table
+149,1958,45,Meningitis,8,table
+149,1958,45,Mumps,179,table
+150,1958,46,Chickenpox,0,table
+150,1958,46,Measles,1,table
+150,1958,46,Meningitis,204,table
+150,1958,46,Mumps,3,table
+151,1958,47,Chickenpox,394,table
+151,1958,47,Measles,849,table
+151,1958,47,Meningitis,4,table
+151,1958,47,Mumps,219,table
+152,1958,48,Chickenpox,487,table; row number
+152,1958,48,Measles,867,table
+152,1958,48,Meningitis,5,table; row number
+152,1958,48,Mumps,265,table; row number
+154,1958,50,Chickenpox,522,table; row sum
+154,1958,50,Measles,646,table
+154,1958,50,Meningitis,3,table
+154,1958,50,Mumps,243,table
+155,1958,51,Chickenpox,232,table
+155,1958,51,Measles,602,table
+155,1958,51,Meningitis,4,table
+155,1958,51,Mumps,267,table
+156,1958,52,Chickenpox,265,table
+156,1958,52,Measles,611,table
+156,1958,52,Meningitis,1,table
+156,1958,52,Mumps,115,table

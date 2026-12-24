@@ -18,6 +18,7 @@ Requires:
     AWS credentials configured via `aws configure` or environment variables.
 """
 
+import csv
 import os
 import argparse
 import boto3
@@ -35,12 +36,8 @@ def extract_text(cell_block, blocks_map):
             b = blocks_map[child_id]
             bt = b.get('BlockType')
             if bt == 'WORD':
-                w = b.get('Text', '')
-                # Quote numbers containing commas so the CSV stays valid
-                if ',' in w and w.replace(',', '').isdigit():
-                    parts.append(f'"{w}"')
-                else:
-                    parts.append(w)
+                # No quoting here: csv.writer quotes cells that contain commas.
+                parts.append(b.get('Text', ''))
             elif bt == 'SELECTION_ELEMENT' and b.get('SelectionStatus') == 'SELECTED':
                 parts.append('X')
     return ' '.join(p for p in parts if p).strip()
@@ -82,53 +79,53 @@ def analyze_tables(file_path, region='us-east-1'):
 
 # ------------ CSV builders ------------
 
-def build_csvs_for_table(table_block, blocks_map, table_index):
-    """Return (text_csv_string, confidence_csv_string) for one detected table."""
+def build_rows_for_table(table_block, blocks_map, table_index):
+    """Return (text_rows, confidence_rows) for one detected table, as lists of cells."""
     rows_map, conf_map = get_rows_and_confidence(table_block, blocks_map)
+    header = [f"Table: Table_{table_index}"]
     if not rows_map:
-        header = f"Table: Table_{table_index}"
-        return header, header
+        return [header], [header]
 
     row_indices = sorted(rows_map.keys())
     col_indices = sorted({c for r in row_indices for c in rows_map[r]})
 
-    text_lines = [f"Table: Table_{table_index}"]
-    conf_lines = [f"Table: Table_{table_index}"]
+    text_rows, conf_rows = [header], [header]
     for r in row_indices:
-        text_lines.append(",".join(rows_map.get(r, {}).get(c, "") for c in col_indices))
+        text_rows.append([rows_map.get(r, {}).get(c, "") for c in col_indices])
         scores = []
         for c in col_indices:
             v = conf_map.get(r, {}).get(c, "")
             scores.append(f"{v:.2f}" if isinstance(v, (int, float)) else "")
-        conf_lines.append(",".join(scores))
+        conf_rows.append(scores)
 
-    return "\n".join(text_lines), "\n".join(conf_lines)
+    return text_rows, conf_rows
 
 
-def build_all_csvs(file_path):
-    """Run Textract on one file and return its combined (tables_csv, confidences_csv)."""
+def build_all_rows(file_path):
+    """Run Textract on one file and return its combined (table_rows, confidence_rows)."""
     table_blocks, blocks_map = analyze_tables(file_path)
     if not table_blocks:
-        return "NO TABLE FOUND", "NO TABLE FOUND"
+        return [["NO TABLE FOUND"]], [["NO TABLE FOUND"]]
 
-    text_parts, conf_parts = [], []
+    text_rows, conf_rows = [], []
     for i, tbl in enumerate(table_blocks, 1):
-        t, c = build_csvs_for_table(tbl, blocks_map, i)
-        text_parts.append(t)
-        conf_parts.append(c)
-
-    tables_csv = "\n".join(ln for ln in "\n".join(text_parts).splitlines() if ln.strip())
-    conf_csv = "\n".join(ln for ln in "\n".join(conf_parts).splitlines() if ln.strip())
-    return tables_csv, conf_csv
+        t, c = build_rows_for_table(tbl, blocks_map, i)
+        text_rows.extend(t)
+        conf_rows.extend(c)
+    return text_rows, conf_rows
 
 
 # ------------ Writer ------------
 
-def write_csv(path, text):
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
-    normalized = "\r\n".join(text.split("\n"))
+def write_csv(path, rows):
+    """Write rows with csv.writer, so cells containing commas or quotes are quoted.
+
+    The old version joined cells with bare commas, so a label such as
+    'Influenza, epidemic' was read back as two cells.
+    """
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
-        f.write(normalized)
+        csv.writer(f, lineterminator="\r\n").writerows(
+            r for r in rows if any(cell.strip() for cell in r))
 
 
 # ------------ Main ------------
@@ -142,10 +139,10 @@ def main(input_dir, output_dir):
 
     for fname in files:
         in_path = os.path.join(input_dir, fname)
-        tables_csv, conf_csv = build_all_csvs(in_path)
+        table_rows, conf_rows = build_all_rows(in_path)
         base = os.path.splitext(fname)[0]
-        write_csv(os.path.join(output_dir, f"{base}_tables.csv"), tables_csv)
-        write_csv(os.path.join(output_dir, f"{base}_confidences.csv"), conf_csv)
+        write_csv(os.path.join(output_dir, f"{base}_tables.csv"), table_rows)
+        write_csv(os.path.join(output_dir, f"{base}_confidences.csv"), conf_rows)
         print(f"Processed {fname}")
 
 
