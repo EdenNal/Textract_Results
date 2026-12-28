@@ -1,0 +1,8 @@
+# Python 3.12.10. Versions used to rerun the analysis in December 2026.
+# The boto3 version used for the original Textract extraction (2025-2026) was not recorded.
+boto3==1.40.64          # extraction/AWS_Python_Table_Extraction.py only
+openpyxl==3.1.5         # extraction/xlsx_to_csvs.py only
+numpy==2.1.2
+pandas==2.2.3
+matplotlib==3.9.2
+pytest==9.2.0
