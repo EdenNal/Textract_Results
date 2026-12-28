@@ -1,5 +1,7 @@
 # Textract Results
 
+Archived on Zenodo: [https://doi.org/10.5281/zenodo.25729323](https://doi.org/10.5281/zenodo.25729323) (release v1.0.0).
+
 Code and data for *Evaluation of automated table extraction for historical infectious-disease surveillance data* (Eden Ofek Nalian, Steven C. Walker, and David J. D. Earn). The paper evaluates Amazon Textract on 156 weekly notifiable-disease tables from 1956–1958, selected from the Canadian Disease Incidence Dataset (CANDID), by comparing the extracted tables with an independent manual transcription.
 
 All numerical results, tables, and data figures in the revised paper can be reproduced from the files in this repository without running Textract again.
