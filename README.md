@@ -49,7 +49,7 @@ python analysis/revised_figures.py           # 6. Figs 2, 3, 5, 7-15
 python -m pytest tests/test_rebuild.py       # 7. checks (7 tests)
 ```
 
-Running these on a fresh clone reproduces every committed file in `data/timeseries/rebuilt/`, `data/analysis_intermediates/rebuilt/`, and `figures/revised/` exactly.
+Running these on a fresh clone reproduces all results in `data/timeseries/rebuilt/`, `data/analysis_intermediates/rebuilt/`, and `figures/revised/`. Very small differences in the growth-rate estimates, line endings, and image files can occur between computers and software versions.
 
 **Data versions.** *Manual* is the manual reference transcription. *Version A* is the Textract output after the scripted processing in `postprocessing/textract_tables.py`, with no human correction. *Version C* is version A with the national totals listed in `data/corrections/scan_checks.csv` replaced by the values read from the scans. Each row of that file gives the scan value and the reason. 
 
