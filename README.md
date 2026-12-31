@@ -104,7 +104,6 @@ While revising the paper we found and corrected errors in our own processing. Al
 - **Row matching.** Rows were matched by their position in the file. They are now matched by disease name or printed row number.
 - **Week alignment.** In 1958 the first file is a cover page, so file numbers are one more than week numbers. Manual files for weeks 4–8 of 1957 were out of order. Both are now handled, so every series has one value for each of the 156 weeks.
 - **Excluded cells.** The first analysis compared only the cells where the two tables overlapped. Every table is now scored on the same 28 rows × 36 columns, and a row that Textract did not return counts as 36 disagreements.
-- **Manual corrections.** Some earlier hand corrections were wrong. Every disagreement in the national totals for the four diseases was checked against the scans and recorded in `data/corrections/scan_checks.csv`.
 
 ## Superseded files
 
